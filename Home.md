@@ -6,6 +6,8 @@ I wanted to write software on my Windows 7 workstation to parse and print the De
 
 Please note that I am a novice Java programmer but I know C, Perl, and other more obscure languages.  I did not want to download an elaborate Java framework (such as Eclipse) but rather wanted to use Java from the DOS command line.
 
+# Using a Java JDK with a Java JRE at a different level on Windows 7
+
 It seems silly in retrospect, but I had trouble with message, "Error: Could not find or load main class HelloWorld" when I first attempted to run a simple Java program.  It turned out that a Java JRE from my company's web site was installed on my workstation.  I needed to download and install a Java JDK from Oracle.com to get a java compiler (javac).  In order to keep running my company's version of Java in most cases (that is, not use the JDK which I had downloaded), I had to use administrative authority to reconfigure symbolic links in a directory in the path:
 
     C:\ProgramData\Oracle\Java\javapath>dir /od
@@ -64,7 +66,7 @@ Like the mklink command, the fsutil command requires Windows administrator privi
 
 Erasing one of the hard links does not erase the underlying file.  The file can still be accessed from the remaining hard link(s).
 
- 
+# Using protobuf on windows 7
 
 I downloaded and installed the Protocol Buffers package from https://developers.google.com/protocol-buffers/docs/downloads
 
@@ -108,7 +110,11 @@ I also need to specify the extra class path when running the example:
 
     C:\Pittman\RTD\Java\protobuf-2.6.1\examples>
 
-I wrote a ListBusInfo.java file and compiled it (along with GtfsRealtime.java):
+# Printing real-time feed data in files
+
+I wrote a ListBusInfo.java file which can be downloaded from the [Code tab](https://github.com/OneSkyWalker/protobuf-java-examples).  Since this a Github, a file can not be downloaded by right-clicking on it and clicking _Save Link As..._.  Instead, one must click on the file to view it, click the Raw button, and then use the browser _Save Page_ function to save the file.  Sigh.
+
+I compiled the ListBusInfo.java file (along with GtfsRealtime.java):
 
     C:\Pittman\RTD\Java\ListBusInfo>javac.new -cp %CLASS_PATH%;.\com\google\transit\realtime ListBusInfo.java .\com\google\transit\realtime\GtfsRealtime.java
 
