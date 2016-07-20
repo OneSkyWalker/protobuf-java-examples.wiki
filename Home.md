@@ -36,6 +36,36 @@ As indicated above, I had to create a javac.new.bat file:
     \Progra~1\Java\jdk1.8.0_92\bin\javac.exe %*
     C:\ProgramData\Oracle\Java\javapath>
 
+Use the Windows mklink command to create a symbolic link such as those shown above:
+
+    C:\ProgramData\Oracle\Java\javapath>mklink javac.new.bad "\Program Files\Java\jdk1.8.0_92\bin\javac.exe"
+    symbolic link created for javac.new.bad <<===>> \Program Files\Java\jdk1.8.0_92\bin\javac.exe
+
+    C:\ProgramData\Oracle\Java\javapath>
+
+The mklink command requires Windows administrator privilege.  To open a DOS window on Windows 7 which has administrator privileges, right-click on _Command Prompt_ on the Windows _Start_ menu, and then click _Run as administrator_.
+
+As shown above, the DIR command will display symbolic links.  It is also possible to create hard links with the mklink command:
+
+    C:\Pittman\RTD>mklink /h ListBusInfo.java Java\ListBusInfo\ListBusInfo.NoFlags.java
+    Hardlink created for ListBusInfo.java <<===>> Java\ListBusInfo\ListBusInfo.NoFlags.java
+
+    C:\Pittman\RTD>
+
+To the DIR command, a hard link looks like an ordinary file.  If you suspect that a given file is also hard linked from another file, use the fsutil command to confirm that suspicion:
+
+    C:\Pittman\RTD>fsutil hardlink list ListBusinfo.java
+    \Pittman\RTD\ListBusInfo.java
+    \Pittman\RTD\Java\ListBusInfo\ListBusInfo.NoFlags.java
+
+    C:\Pittman\RTD>
+
+Like the mklink command, the fsutil command requires Windows administrator privilege.
+
+Erasing one of the hard links does not erase the underlying file.  The file can still be accessed from the remaining hard link(s).
+
+ 
+
 I downloaded and installed the Protocol Buffers package from https://developers.google.com/protocol-buffers/docs/downloads
 
 The \Pittman\RTD\protoc\readme.txt file says, "You will still need to download the source code package in order to obtain the Java or Python runtime libraries.  Get it from:  https://github.com/google/protobuf/releases/" but I did not need to download and install the source code package.
@@ -50,7 +80,7 @@ I needed to create a SETUP.BAT file to run in a DOS window to set relevant DOS e
     set CLASS_PATH=\Pittman\RTD\Java\protobuf-2.6.1\java\classes\;\Pittman\RTD\Java\protobuf-2.6.1\java\target\classes\;
     C:\Pittman\RTD>
 
-When compiling protoc examples, I looked in the .\protobuf-2.6.1\examples\Makefile to understand how to compile the examples, but command 'javac.new AddPerson.java ListPeople.java com/example/tutorial/AddressBookProtos.java' failed with errors such as:
+When compiling protoc examples, I looked in the .\protobuf-2.6.1\examples\Makefile to understand how to compile the examples, but command `javac.new AddPerson.java ListPeople.java com/example/tutorial/AddressBookProtos.java` failed with errors such as:
 
     AddPerson.java:68: error: package AddressBook does not exist
         AddressBook.Builder addressBook = AddressBook.newBuilder();
@@ -153,7 +183,7 @@ I wrote a ListBusInfo.java file and compiled it (along with GtfsRealtime.java):
     -- More  --
 
 
-The number of uniques routes for which bus locations are being published can be discovered by capturing output to a file (with 'java.new -cp %CLASS_PATH%;.\Java\ListBusInfo\com\google\transit\realtime;.\Java\ListBusInfo ListBusInfo -t TripUpdate.pb >VehiclePositionsWithRoutes.txt', transferring the VehiclePositionsWithRoutes.txt file to a UNIX system, and running the following:
+The number of uniques routes for which bus locations are being published can be discovered by capturing output to a file (with `java.new -cp %CLASS_PATH%;.\Java\ListBusInfo\com\google\transit\realtime;.\Java\ListBusInfo ListBusInfo -t TripUpdate.pb >VehiclePositionsWithRoutes.txt`, transferring the VehiclePositionsWithRoutes.txt file to a UNIX system, and running the following:
 
     isd189:/home/pittman/RTD $ grep -i "route ID" VehiclePositionsWithRoutes.txt | sort -u -k6,6 | wc -l
          116
