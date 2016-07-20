@@ -2,7 +2,7 @@ Welcome to the OneSkyWalker/protobuf-java-examples
 
 BTW, I wish the [Protocol Buffers wiki](https://github.com/google/protobuf/wiki) would link to Wikis such as this one which offer examples/sample code.  It might have made my life easier when embarking on my effort.
 
-I wanted to write software on my Windows 7 workstation to parse the Denver RTD real-time data feed in files TripUpdate.pb and VehiclePosition.pb which can be accessed via the [Real-Time Data Feeds Documentation wiki page](http://www.rtd-denver.com/gtfs-developer-guide.shtml#realtime-feeds).  Please note that it is necessary to request and obtain a username and password in order to download the TripUpdate.pb and VehiclePosition.pb files.
+I wanted to write software on my Windows 7 workstation to parse and print the Denver RTD real-time data feed in files TripUpdate.pb and VehiclePosition.pb.  Those files can be accessed via the [Real-Time Data Feeds Documentation wiki page](http://www.rtd-denver.com/gtfs-developer-guide.shtml#realtime-feeds).  Please note that it is necessary to request and obtain a username and password in order to download the TripUpdate.pb and VehiclePosition.pb files.
 
 Please note that I am a novice Java programmer but I know C, Perl, and other more obscure languages.  I did not want to download an elaborate Java framework (such as Eclipse) but rather wanted to use Java from the DOS command line.
 
