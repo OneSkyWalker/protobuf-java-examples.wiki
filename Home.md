@@ -68,9 +68,9 @@ Erasing one of the hard links does not erase the underlying file.  The file can 
 
 # Using protobuf on windows 7
 
-I downloaded and installed the Protocol Buffers package from https://developers.google.com/protocol-buffers/docs/downloads
+I downloaded and installed the Protocol Compiler 2.6.1 binary for Windows from the [Download Protocol Buffers](https://developers.google.com/protocol-buffers/docs/downloads) web page.  I extracted contents of the protoc-2.6.1-win32.zip file using WinZip 11.0.  The .\protoc\readme.txt file says, "You will still need to download the source code package in order to obtain the Java or Python runtime libraries.  Get it from: https://github.com/google/protobuf/releases/".
 
-The \Pittman\RTD\protoc\readme.txt file says, "You will still need to download the source code package in order to obtain the Java or Python runtime libraries.  Get it from:  https://github.com/google/protobuf/releases/" but I did not need to download and install the source code package.
+So I downloaded the Protocol Buffers 2.6.1 full source from the [Download Protocol Buffers](https://developers.google.com/protocol-buffers/docs/downloads) web page and extracted contents of the protobuf-2.6.1.tar.gz using WinZip 11.0.  I made sure to use the _Use folder names_ option when extracting.  
 
 I attempted to follow "Installation - Without Maven" instructions in .\protobuf-2.6.1\java\README.txt but was not successful.  I downloaded apache-maven-3.3.9-bin.zip from http://maven.apache.org/download.cgi and followed instructions at http://maven.apache.org/install.html to install Maven.  I then followed "Installation - With Maven" instructions in .\protobuf-2.6.1\java\README.txt to get the Protocol Buffers package installed.
 
@@ -112,7 +112,26 @@ I also need to specify the extra class path when running the example:
 
 # Printing real-time feed data in files
 
-I wrote a ListBusInfo.java file which can be downloaded from the [Code tab](https://github.com/OneSkyWalker/protobuf-java-examples).  Since this a Github, a file can not be downloaded by right-clicking on it and clicking _Save Link As..._.  Instead, one must click on the file to view it, click the Raw button, and then use the browser _Save Page_ function to save the file.  Sigh.
+I downloaded the gtfs-realtime.proto file from the [GTFS Realtime Overview](https://developers.google.com/transit/gtfs-realtime/) web page.  I followed instructions on the [Protocol Buffer Basics: Java](https://developers.google.com/protocol-buffers/docs/javatutorial) web page to compile the gtfs-realtime.proto file which produced a Java file which contains the classes required to read and write a file which contains a GTFS real-time data feed:
+
+    C:\Pittman\RTD\Java\ListBusInfo>..\protoc\protoc --java_out=. gtfs-realtime.proto
+
+    C:\Pittman\RTD\Java\ListBusInfo>dir *.java /s
+     Volume in drive C has no label.
+     Volume Serial Number is B209-7A70
+
+     Directory of C:\Pittman\RTD\Java\ListBusInfo\com\google\transit\realtime
+
+    07/20/2016  02:05 PM           762,110 GtfsRealtime.java
+                   1 File(s)        762,110 bytes
+
+         Total Files Listed:
+                   1 File(s)        762,110 bytes
+                   0 Dir(s)  160,364,044,288 bytes free
+
+    C:\Pittman\RTD\Java\ListBusInfo>
+
+I wrote a ListBusInfo.java file which can be downloaded from the [Code tab](https://github.com/OneSkyWalker/protobuf-java-examples).  Since this Github, a file can not be downloaded by right-clicking on it and clicking _Save Link As..._.  Instead, one must click on the file to view it, click the Raw button, and then use the browser _Save Page_ function to save the file.  Sigh.
 
 I compiled the ListBusInfo.java file (along with GtfsRealtime.java):
 
