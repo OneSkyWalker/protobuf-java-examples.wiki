@@ -8,7 +8,7 @@ Please note that I am a novice Java programmer but I know C, Perl, and other mor
 
 # Using a Java JDK with a Java JRE at a different level on Windows 7
 
-It seems silly in retrospect, but I had trouble with message, "Error: Could not find or load main class HelloWorld" when I first attempted to run a simple Java program.  It turned out that a Java JRE from my company's web site was installed on my workstation.  I needed to download and install a Java JDK from Oracle.com to get a java compiler (javac).  In order to keep running my company's version of Java in most cases (that is, not use the JDK which I had downloaded), I had to use administrative authority to reconfigure symbolic links in a directory in the path:
+It seems silly in retrospect, but I had trouble with message, "Error: Could not find or load main class HelloWorld" when I first attempted to run a simple Java program.  It turned out that a Java JRE from my company's web site was installed on my workstation.  I needed to download and install a Java JDK from Oracle.com to get a java compiler (javac).  In order to keep running my company's version of Java in most cases (that is, not use the JDK which I had downloaded), I had to use administrative authority to reconfigure symbolic links in a directory in the Windows path:
 
     C:\ProgramData\Oracle\Java\javapath>dir /od
      Volume in drive C has no label.
@@ -66,7 +66,7 @@ Like the mklink command, the fsutil command requires Windows administrator privi
 
 Erasing one of the hard links does not erase the underlying file.  The file can still be accessed from the remaining hard link(s).
 
-# Using protobuf on windows 7
+# Using protobuf on Windows 7
 
 I downloaded and installed the Protocol Compiler 2.6.1 binary for Windows from the [Download Protocol Buffers](https://developers.google.com/protocol-buffers/docs/downloads) web page.  I extracted contents of the protoc-2.6.1-win32.zip file using WinZip 11.0.  The .\protoc\readme.txt file says, "You will still need to download the source code package in order to obtain the Java or Python runtime libraries.  Get it from: https://github.com/google/protobuf/releases/".
 
@@ -150,13 +150,13 @@ I downloaded the gtfs-realtime.proto file from the [GTFS Realtime Overview](http
 
     C:\Pittman\RTD\Java\ListBusInfo>
 
-I wrote a ListBusInfo.java file which can be downloaded from the [Code tab](https://github.com/OneSkyWalker/protobuf-java-examples).  Since this Github, a file can not be downloaded by right-clicking on it and clicking _Save Link As..._.  Instead, one must click on the file to view it, click the Raw button, and then use the browser _Save Page_ function to save the file.  Sigh.
+I wrote a ListBusInfo.java file which can be downloaded from the [Code tab](https://github.com/OneSkyWalker/protobuf-java-examples).  Since this GitHub, a file can not be downloaded by right-clicking on it and clicking _Save Link As..._.  Instead, one must click on the file to view it, click the _Raw_ button, and then use the browser _Save Page_ function to save the file.  Sigh.
 
 I compiled the ListBusInfo.java file (along with GtfsRealtime.java):
 
     C:\Pittman\RTD\Java\ListBusInfo>javac.new -cp %CLASS_PATH%;.\com\google\transit\realtime ListBusInfo.java .\com\google\transit\realtime\GtfsRealtime.java
 
-    C:\Pittman\RTD\Java\ListBusInfo>cd ..\..
+I ran ListBusInfo against the VehiclePosition.pb file:
 
     C:\Pittman\RTD>java.new -cp %CLASS_PATH%;.\Java\ListBusInfo\com\google\transit\realtime;.\Java\ListBusInfo ListBusInfo VehiclePosition.pb | more
     Descriptor: com.google.protobuf.Descriptors$Descriptor@1b6d3586
@@ -191,6 +191,8 @@ I compiled the ListBusInfo.java file (along with GtfsRealtime.java):
         Unknown entity fields:
 
     -- More  --
+
+I ran ListBusInfo against the TripUpdate.pb file:
 
     C:\Pittman\RTD>java.new -cp %CLASS_PATH%;.\Java\ListBusInfo\com\google\transit\realtime;.\Java\ListBusInfo ListBusInfo TripUpdate.pb | more
     Descriptor: com.google.protobuf.Descriptors$Descriptor@1b6d3586
