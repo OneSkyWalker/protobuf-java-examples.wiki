@@ -82,6 +82,25 @@ I needed to create a SETUP.BAT file to run in a DOS window to set relevant DOS e
     set CLASS_PATH=\Pittman\RTD\Java\protobuf-2.6.1\java\classes\;\Pittman\RTD\Java\protobuf-2.6.1\java\target\classes\;
     C:\Pittman\RTD>
 
+I followed instructions on the [Protocol Buffer Basics: Java](https://developers.google.com/protocol-buffers/docs/javatutorial) web page to compile the addressbook.proto file to produce a Java file which contains the classes required to read and write an Address Book:
+
+    C:\Pittman\RTD\Java\protobuf-2.6.1\examples>..\..\..\protoc\protoc --java_out=. addressbook.proto
+
+    C:\Pittman\RTD\Java\protobuf-2.6.1\examples>dir *.java /s
+     Volume in drive C has no label.
+     Volume Serial Number is B209-7A70
+
+     Directory of C:\Pittman\RTD\Java\protobuf-2.6.1\examples\com\example\tutorial
+
+    07/20/2016  01:45 PM            90,643 AddressBookProtos.java
+                   1 File(s)         90,643 bytes
+
+         Total Files Listed:
+                   1 File(s)         90,643 bytes
+                   0 Dir(s)  160,365,887,488 bytes free
+
+    C:\Pittman\RTD\Java\protobuf-2.6.1\examples>
+
 When compiling protoc examples, I looked in the .\protobuf-2.6.1\examples\Makefile to understand how to compile the examples, but command `javac.new AddPerson.java ListPeople.java com/example/tutorial/AddressBookProtos.java` failed with errors such as:
 
     AddPerson.java:68: error: package AddressBook does not exist
