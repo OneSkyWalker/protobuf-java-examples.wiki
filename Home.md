@@ -1,38 +1,38 @@
-# Welcome to the protobuf-java-examples wiki!
+Welcome to the OneSkyWalker/protobuf-java-examples
 
-I wanted to write software on my Windows 7 workstation to parse the Denver RTD real-time data feed in files TripUpdate.pb and VehiclePosition.pb which can be accessed via the [RTD Real-time Data Feeds Documentation web page](http://www.rtd-denver.com/gtfs-developer-guide.shtml#realtime-feeds).  Please note that it is necessary to request and obtain a username and password in order to download the TripUpdate.pb and VehiclePosition.pb files.
+I wanted to write software on my Windows 7 workstation to parse the Denver RTD real-time data feed in files TripUpdate.pb and VehiclePosition.pb which can be accessed via the [Real-Time Data Feeds Documentation wiki page](http://www.rtd-denver.com/gtfs-developer-guide.shtml#realtime-feeds).  Please note that it is necessary to request and obtain a username and password in order to download the TripUpdate.pb and VehiclePosition.pb files.
 
-Please note that I am a novice Java programmer but that I know C, Perl, and other more obscure languages.  I did not want to download an elaborate Java framework (such as Eclipse) but rather wanted to use Java from the DOS command line on my Windows 7 workstation.
+Please note that I am a novice Java programmer but I know C, Perl, and other more obscure languages.  I did not want to download an elaborate Java framework (such as Eclipse) but rather wanted to use Java from the DOS command line.
 
 It seems silly in retrospect, but I had trouble with message, "Error: Could not find or load main class HelloWorld" when I first attempted to run a simple Java program.  It turned out that a Java JRE from my company's web site was installed on my workstation.  I needed to download and install a Java JDK from Oracle.com to get a java compiler (javac).  In order to keep running my company's version of Java in most cases (that is, not use the JDK which I had downloaded), I had to use administrative authority to reconfigure symbolic links in a directory in the path:
 
-C:\ProgramData\Oracle\Java\javapath>dir /od
- Volume in drive C has no label.
- Volume Serial Number is B209-7A70
+    C:\ProgramData\Oracle\Java\javapath>dir /od
+     Volume in drive C has no label.
+     Volume Serial Number is B209-7A70
 
- Directory of C:\ProgramData\Oracle\Java\javapath
+     Directory of C:\ProgramData\Oracle\Java\javapath
 
-07/13/2016  10:42 PM    <SYMLINK>      java.exe [C:\Program Files (x86)\Java\jre1.8.0_60\bin\java.exe]
-07/13/2016  10:43 PM    <SYMLINK>      javaw.exe [C:\Program Files (x86)\Java\jre1.8.0_60\bin\javaw.exe]
-07/13/2016  10:43 PM    <SYMLINK>      javaws.exe [C:\Program Files (x86)\Java\jre1.8.0_60\bin\javaws.exe]
-07/13/2016  10:47 PM    <SYMLINK>      javac.new.bad [C:\Program Files\Java\jdk1.8.0_92\bin\javac.exe]
-07/13/2016  10:55 PM    <SYMLINK>      java.new.exe [C:\Program Files\Java\jdk1.8.0_92\bin\java.exe]
-07/13/2016  10:55 PM    <SYMLINK>      javaw.new.exe [C:\Program Files\Java\jdk1.8.0_92\bin\javaw.exe]
-07/13/2016  10:55 PM    <SYMLINK>      javaws.new.exe [C:\Program Files\Java\jdk1.8.0_92\bin\javaws.exe]
-07/14/2016  03:44 PM                43 javac.new.bat
-07/14/2016  03:47 PM    <DIR>          .
-07/14/2016  03:47 PM    <DIR>          ..
-               8 File(s)             43 bytes
-               2 Dir(s)  161,487,581,184 bytes free
+    07/13/2016  10:42 PM    <SYMLINK>      java.exe [C:\Program Files (x86)\Java\jre1.8.0_60\bin\java.exe]
+    07/13/2016  10:43 PM    <SYMLINK>      javaw.exe [C:\Program Files (x86)\Java\jre1.8.0_60\bin\javaw.exe]
+    07/13/2016  10:43 PM    <SYMLINK>      javaws.exe [C:\Program Files (x86)\Java\jre1.8.0_60\bin\javaws.exe]
+    07/13/2016  10:47 PM    <SYMLINK>      javac.new.bad [C:\Program Files\Java\jdk1.8.0_92\bin\javac.exe]
+    07/13/2016  10:55 PM    <SYMLINK>      java.new.exe [C:\Program Files\Java\jdk1.8.0_92\bin\java.exe]
+    07/13/2016  10:55 PM    <SYMLINK>      javaw.new.exe [C:\Program Files\Java\jdk1.8.0_92\bin\javaw.exe]
+    07/13/2016  10:55 PM    <SYMLINK>      javaws.new.exe [C:\Program Files\Java\jdk1.8.0_92\bin\javaws.exe]
+    07/14/2016  03:44 PM                43 javac.new.bat
+    07/14/2016  03:47 PM    <DIR>          .
+    07/14/2016  03:47 PM    <DIR>          ..
+                   8 File(s)             43 bytes
+                   2 Dir(s)  161,487,581,184 bytes free
 
-C:\ProgramData\Oracle\Java\javapath>
+    C:\ProgramData\Oracle\Java\javapath>
 
 As indicated above, I had to create a javac.new.bat file:
 
-C:\ProgramData\Oracle\Java\javapath>type javac.new.bat
-@ECHO OFF >NUL
-\Progra~1\Java\jdk1.8.0_92\bin\javac.exe %*
-C:\ProgramData\Oracle\Java\javapath>
+    C:\ProgramData\Oracle\Java\javapath>type javac.new.bat
+    @ECHO OFF >NUL
+    \Progra~1\Java\jdk1.8.0_92\bin\javac.exe %*
+    C:\ProgramData\Oracle\Java\javapath>
 
 I downloaded and installed the Protocol Buffers package from https://developers.google.com/protocol-buffers/docs/downloads
 
@@ -42,121 +42,117 @@ I attempted to follow "Installation - Without Maven" instructions in .\protobuf-
 
 I needed to create a SETUP.BAT file to run in a DOS window to set relevant DOS environment variables for Java and Maven:
 
-C:\Pittman\RTD>type SETUP.BAT
-set JAVA_HOME=C:\Program Files\Java\jdk1.8.0_92\
-set PATH=%PATH%;\Pittman\RTD\Maven\apache-maven-3.3.9\bin\;\Pittman\RTD\protoc\
-set CLASS_PATH=\Pittman\RTD\Java\protobuf-2.6.1\java\classes\;\Pittman\RTD\Java\protobuf-2.6.1\java\target\classes\;
-C:\Pittman\RTD>
+    C:\Pittman\RTD>type SETUP.BAT
+    set JAVA_HOME=C:\Program Files\Java\jdk1.8.0_92\
+    set PATH=%PATH%;\Pittman\RTD\Maven\apache-maven-3.3.9\bin\;\Pittman\RTD\protoc\
+    set CLASS_PATH=\Pittman\RTD\Java\protobuf-2.6.1\java\classes\;\Pittman\RTD\Java\protobuf-2.6.1\java\target\classes\;
+    C:\Pittman\RTD>
 
 When compiling protoc examples, I looked in the .\protobuf-2.6.1\examples\Makefile to understand how to compile the examples, but command 'javac.new AddPerson.java ListPeople.java com/example/tutorial/AddressBookProtos.java' failed with errors such as:
 
-AddPerson.java:68: error: package AddressBook does not exist
-    AddressBook.Builder addressBook = AddressBook.newBuilder();
-               ^
+    AddPerson.java:68: error: package AddressBook does not exist
+        AddressBook.Builder addressBook = AddressBook.newBuilder();
+                   ^
 
 It turned out that I needed to specify an extra class path when compiling (in addition to those set by the SETUP.BAT file described above):
 
-C:\Pittman\RTD\Java\protobuf-2.6.1\examples>javac.new -cp %CLASS_PATH%;.\com\example\tutorial AddPerson.java ListPeople.java com/example/tutorial/AddressBookProtos.java
+    C:\Pittman\RTD\Java\protobuf-2.6.1\examples>javac.new -cp %CLASS_PATH%;.\com\example\tutorial AddPerson.java ListPeople.java com/example/tutorial/AddressBookProtos.java
 
-C:\Pittman\RTD\Java\protobuf-2.6.1\examples>
+    C:\Pittman\RTD\Java\protobuf-2.6.1\examples>
 
 I also need to specify the extra class path when running the example:
 
-C:\Pittman\RTD\Java\protobuf-2.6.1\examples>java.new -cp %CLASS_PATH%;.\com\example\tutorial AddPerson AddrBook
-AddrBook: File not found.  Creating a new file.
-Enter person ID: 123
-Enter name: Joe Blow
-Enter email address (blank for none): Joe@Blow.com
-Enter a phone number (or leave blank to finish):
+    C:\Pittman\RTD\Java\protobuf-2.6.1\examples>java.new -cp %CLASS_PATH%;.\com\example\tutorial AddPerson AddrBook
+    AddrBook: File not found.  Creating a new file.
+    Enter person ID: 123
+    Enter name: Joe Blow
+    Enter email address (blank for none): Joe@Blow.com
+    Enter a phone number (or leave blank to finish):
 
-C:\Pittman\RTD\Java\protobuf-2.6.1\examples>java.new -cp %CLASS_PATH%;.\com\example\tutorial ListPeople AddrBook
-Person ID: 123
-  Name: Joe Blow
-  E-mail address: Joe@Blow.com
+    C:\Pittman\RTD\Java\protobuf-2.6.1\examples>java.new -cp %CLASS_PATH%;.\com\example\tutorial ListPeople AddrBook
+    Person ID: 123
+      Name: Joe Blow
+      E-mail address: Joe@Blow.com
 
-C:\Pittman\RTD\Java\protobuf-2.6.1\examples>
+    C:\Pittman\RTD\Java\protobuf-2.6.1\examples>
 
 I wrote a ListBusInfo.java file and compiled it (along with GtfsRealtime.java):
 
-C:\Pittman\RTD\Java\ListBusInfo>javac.new -cp %CLASS_PATH%;.\com\google\transit\realtime ListBusInfo.java .\com\google\transit\realtime\GtfsRealtime.java
+    C:\Pittman\RTD\Java\ListBusInfo>javac.new -cp %CLASS_PATH%;.\com\google\transit\realtime ListBusInfo.java .\com\google\transit\realtime\GtfsRealtime.java
 
-C:\Pittman\RTD\Java\ListBusInfo>
+    C:\Pittman\RTD\Java\ListBusInfo>cd ..\..
 
-C:\Pittman\RTD>java.new -cp %CLASS_PATH%;.\Java\ListBusInfo\com\google\transit\realtime;.\Java\ListBusInfo ListBusInfo VehiclePosition.pb | more
-Descriptor: com.google.protobuf.Descriptors$Descriptor@1b6d3586
-Realtime Version: 1.0
-Incrementality: FULL_DATASET
-Timestamp: Sun Jul 17 23:56:01 MDT 2016
-Unknown header fields:
-Feed has 547 entities:
+    C:\Pittman\RTD>java.new -cp %CLASS_PATH%;.\Java\ListBusInfo\com\google\transit\realtime;.\Java\ListBusInfo ListBusInfo VehiclePosition.pb | more
+    Descriptor: com.google.protobuf.Descriptors$Descriptor@1b6d3586
+    Realtime Version: 1.0
+    Incrementality: FULL_DATASET
+    Timestamp: Sun Jul 17 23:56:01 MDT 2016
+    Unknown header fields:
+    Feed has 547 entities:
 
-  Entity ID: 1468821361_1402
-  Entity is Vehicle Location:
-    vehicle ID: 1402, label: 1402, unknown vehicle fields:
-    latitude: 39.77057, longitude: -104.98545, bearing: 175.0, unknown position fields:
-    Unknown entity fields:
+      Entity ID: 1468821361_1402
+      Entity is Vehicle Location:
+        vehicle ID: 1402, label: 1402, unknown vehicle fields:
+        latitude: 39.77057, longitude: -104.98545, bearing: 175.0, unknown position fields:
+        Unknown entity fields:
 
-  Entity ID: 1468821361_1403
-  Entity is Vehicle Location:
-    vehicle ID: 1403, label: 1403, unknown vehicle fields:
-    latitude: 39.7698, longitude: -104.98475, bearing: 226.0, unknown position fields:
-    Unknown entity fields:
+      Entity ID: 1468821361_1403
+      Entity is Vehicle Location:
+        vehicle ID: 1403, label: 1403, unknown vehicle fields:
+        latitude: 39.7698, longitude: -104.98475, bearing: 226.0, unknown position fields:
+        Unknown entity fields:
 
-  Entity ID: 1468821361_1406
-  Entity is Vehicle Location:
-    vehicle ID: 1406, label: 1406, unknown vehicle fields:
-    latitude: 39.738316, longitude: -104.82232, bearing: 0.0, unknown position fields:
-    Unknown entity fields:
+      Entity ID: 1468821361_1406
+      Entity is Vehicle Location:
+        vehicle ID: 1406, label: 1406, unknown vehicle fields:
+        latitude: 39.738316, longitude: -104.82232, bearing: 0.0, unknown position fields:
+        Unknown entity fields:
 
-  Entity ID: 1468821361_1409
-  Entity is Vehicle Location:
-    vehicle ID: 1409, label: 1409, unknown vehicle fields:
-    latitude: 40.016315, longitude: -105.2479, bearing: 65535.0, unknown position fields:
-    Unknown entity fields:
+      Entity ID: 1468821361_1409
+      Entity is Vehicle Location:
+        vehicle ID: 1409, label: 1409, unknown vehicle fields:
+        latitude: 40.016315, longitude: -105.2479, bearing: 65535.0, unknown position fields:
+        Unknown entity fields:
 
--- More  --
+    -- More  --
 
+    C:\Pittman\RTD>java.new -cp %CLASS_PATH%;.\Java\ListBusInfo\com\google\transit\realtime;.\Java\ListBusInfo ListBusInfo TripUpdate.pb | more
+    Descriptor: com.google.protobuf.Descriptors$Descriptor@1b6d3586
+    Realtime Version: 1.0
+    Incrementality: FULL_DATASET
+    Timestamp: Sun Jul 17 23:55:42 MDT 2016
+    Unknown header fields:
+    Feed has 70 entities:
 
+      Entity ID: 1468821342_109873632
+      Entity is Trip Update:
+        trip ID: 109873632, route ID: 0, direction ID: 0, schedule relationship: SCHEDULED, unknown trip fields:
+        vehicle ID: 6004, label: 6004, unknown vehicle fields:
+        Trip Update has 25 stop time updates:
 
-C:\Pittman\RTD>java.new -cp %CLASS_PATH%;.\Java\ListBusInfo\com\google\transit\realtime;.\Java\ListBusInfo ListBusInfo TripUpdate.pb | more
-Descriptor: com.google.protobuf.Descriptors$Descriptor@1b6d3586
-Realtime Version: 1.0
-Incrementality: FULL_DATASET
-Timestamp: Sun Jul 17 23:55:42 MDT 2016
-Unknown header fields:
-Feed has 70 entities:
+          stop sequence: 17, stop ID: 26280
+          arrival time: Sun Jul 17 23:53:44 MDT 2016, unknown arrival fields:
+          departure time: Sun Jul 17 23:54:56 MDT 2016, unknown departure fields:
+          schedule relationship: SCHEDULED, unknown stop time update fields:
 
-  Entity ID: 1468821342_109873632
-  Entity is Trip Update:
-    trip ID: 109873632, route ID: 0, direction ID: 0, schedule relationship: SCHEDULED, unknown trip fields:
-    vehicle ID: 6004, label: 6004, unknown vehicle fields:
-    Trip Update has 25 stop time updates:
+          stop sequence: 18, stop ID: 14989
+          arrival time: Sun Jul 17 23:56:31 MDT 2016, unknown arrival fields:
+          departure time: Sun Jul 17 23:56:31 MDT 2016, unknown departure fields:
+          schedule relationship: SCHEDULED, unknown stop time update fields:
 
-      stop sequence: 17, stop ID: 26280
-      arrival time: Sun Jul 17 23:53:44 MDT 2016, unknown arrival fields:
-      departure time: Sun Jul 17 23:54:56 MDT 2016, unknown departure fields:
-      schedule relationship: SCHEDULED, unknown stop time update fields:
+          stop sequence: 19, stop ID: 14986
+          arrival time: Sun Jul 17 23:56:58 MDT 2016, unknown arrival fields:
+          departure time: Sun Jul 17 23:56:58 MDT 2016, unknown departure fields:
+          schedule relationship: SCHEDULED, unknown stop time update fields:
 
-      stop sequence: 18, stop ID: 14989
-      arrival time: Sun Jul 17 23:56:31 MDT 2016, unknown arrival fields:
-      departure time: Sun Jul 17 23:56:31 MDT 2016, unknown departure fields:
-      schedule relationship: SCHEDULED, unknown stop time update fields:
-
-      stop sequence: 19, stop ID: 14986
-      arrival time: Sun Jul 17 23:56:58 MDT 2016, unknown arrival fields:
-      departure time: Sun Jul 17 23:56:58 MDT 2016, unknown departure fields:
-      schedule relationship: SCHEDULED, unknown stop time update fields:
-
-      stop sequence: 20, stop ID: 14984
-      arrival time: Sun Jul 17 23:57:29 MDT 2016, unknown arrival fields:
-      departure time: Sun Jul 17 23:57:29 MDT 2016, unknown departure fields:
--- More  --
+          stop sequence: 20, stop ID: 14984
+          arrival time: Sun Jul 17 23:57:29 MDT 2016, unknown arrival fields:
+          departure time: Sun Jul 17 23:57:29 MDT 2016, unknown departure fields:
+    -- More  --
 
 
 The number of uniques routes for which bus locations are being published can be discovered by capturing output to a file (with 'java.new -cp %CLASS_PATH%;.\Java\ListBusInfo\com\google\transit\realtime;.\Java\ListBusInfo ListBusInfo -t TripUpdate.pb >VehiclePositionsWithRoutes.txt', transferring the VehiclePositionsWithRoutes.txt file to a UNIX system, and running the following:
 
-isd189:/home/pittman/RTD $ grep -i "route ID" VehiclePositionsWithRoutes.txt | sort -u -k6,6 | wc -l
-     116
-isd189:/home/pittman/RTD $
-
-The same command will likely work on a Linux system too, but I have not tried that.
+    isd189:/home/pittman/RTD $ grep -i "route ID" VehiclePositionsWithRoutes.txt | sort -u -k6,6 | wc -l
+         116
+    isd189:/home/pittman/RTD $
