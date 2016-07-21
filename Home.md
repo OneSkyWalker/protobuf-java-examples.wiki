@@ -1,8 +1,8 @@
 Welcome to the OneSkyWalker/protobuf-java-examples
 
-BTW, I wish the [Protocol Buffers wiki](https://github.com/google/protobuf/wiki) would link to Wikis such as this one which offer examples/sample code.  It might have made my life easier when embarking on my effort.
+BTW, I wish the [_Protocol Buffers_ wiki](https://github.com/google/protobuf/wiki) would link to Wikis such as this one which offer examples/sample code.  It might have made my life easier when embarking on my effort.
 
-I wanted to write software on my Windows 7 workstation to parse and print the Denver RTD real-time data feed in files TripUpdate.pb and VehiclePosition.pb.  Those files can be accessed via the [Real-Time Data Feeds Documentation wiki page](http://www.rtd-denver.com/gtfs-developer-guide.shtml#realtime-feeds).  Please note that it is necessary to request and obtain a username and password in order to download the TripUpdate.pb and VehiclePosition.pb files.
+I wanted to write software on my Windows 7 workstation to parse and print the Denver RTD real-time data feed in files TripUpdate.pb and VehiclePosition.pb.  Those files can be accessed via the [_Real-Time Data Feeds Documentation_ wiki page](http://www.rtd-denver.com/gtfs-developer-guide.shtml#realtime-feeds).  Please note that it is necessary to request and obtain a username and password in order to download the TripUpdate.pb and VehiclePosition.pb files.
 
 Please note that I am a novice Java programmer but I know C, Perl, and other more obscure languages.  I did not want to download an elaborate Java framework (such as Eclipse) but rather wanted to use Java from the DOS command line.
 
@@ -68,9 +68,9 @@ Erasing one of the hard links does not erase the underlying file.  The file can 
 
 # Using protobuf on Windows 7
 
-I downloaded and installed the Protocol Compiler 2.6.1 binary for Windows from the [Download Protocol Buffers](https://developers.google.com/protocol-buffers/docs/downloads) web page.  I extracted contents of the protoc-2.6.1-win32.zip file using WinZip 11.0.  The .\protoc\readme.txt file says, "You will still need to download the source code package in order to obtain the Java or Python runtime libraries.  Get it from: https://github.com/google/protobuf/releases/".
+I downloaded and installed the Protocol Compiler 2.6.1 binary for Windows from the [_Download Protocol Buffers_ web page](https://developers.google.com/protocol-buffers/docs/downloads).  I extracted contents of the protoc-2.6.1-win32.zip file using WinZip 11.0.  The .\protoc\readme.txt file says, "You will still need to download the source code package in order to obtain the Java or Python runtime libraries.  Get it from: https://github.com/google/protobuf/releases/".
 
-So I downloaded the Protocol Buffers 2.6.1 full source from the [Download Protocol Buffers](https://developers.google.com/protocol-buffers/docs/downloads) web page and extracted contents of the protobuf-2.6.1.tar.gz using WinZip 11.0.  I made sure to use the _Use folder names_ option when extracting.  
+So I downloaded the Protocol Buffers 2.6.1 full source from the _[Download Protocol Buffers_ web page](https://developers.google.com/protocol-buffers/docs/downloads) and extracted contents of the protobuf-2.6.1.tar.gz using WinZip 11.0.  I made sure to use the _Use folder names_ option when extracting.  
 
 I attempted to follow "Installation - Without Maven" instructions in .\protobuf-2.6.1\java\README.txt but was not successful.  I downloaded apache-maven-3.3.9-bin.zip from http://maven.apache.org/download.cgi and followed instructions at http://maven.apache.org/install.html to install Maven.  I then followed "Installation - With Maven" instructions in .\protobuf-2.6.1\java\README.txt to get the Protocol Buffers package installed.
 
@@ -82,7 +82,7 @@ I needed to create a SETUP.BAT file to run in a DOS window to set relevant DOS e
     set CLASS_PATH=\Pittman\RTD\Java\protobuf-2.6.1\java\classes\;\Pittman\RTD\Java\protobuf-2.6.1\java\target\classes\;
     C:\Pittman\RTD>
 
-I followed instructions on the [Protocol Buffer Basics: Java](https://developers.google.com/protocol-buffers/docs/javatutorial) web page to compile the addressbook.proto file to produce a Java file which contains the classes required to read and write an Address Book:
+I followed instructions on the [_Protocol Buffer Basics: Java_ web page](https://developers.google.com/protocol-buffers/docs/javatutorial) to compile the addressbook.proto file to produce a Java file which contains the classes required to read and write an Address Book:
 
     C:\Pittman\RTD\Java\protobuf-2.6.1\examples>..\..\..\protoc\protoc --java_out=. addressbook.proto
 
@@ -131,7 +131,7 @@ I also need to specify the extra class path when running the example:
 
 # Printing real-time feed data in files
 
-I downloaded the gtfs-realtime.proto file from the [GTFS Realtime Overview](https://developers.google.com/transit/gtfs-realtime/) web page.  I followed instructions on the [Protocol Buffer Basics: Java](https://developers.google.com/protocol-buffers/docs/javatutorial) web page to compile the gtfs-realtime.proto file which produced a Java file which contains the classes required to read and write a file which contains a GTFS real-time data feed:
+I downloaded the gtfs-realtime.proto file from the [_GTFS Realtime Overview_ web page](https://developers.google.com/transit/gtfs-realtime/).  I followed instructions on the [_Protocol Buffer Basics: Java_ web page](https://developers.google.com/protocol-buffers/docs/javatutorial) to compile the gtfs-realtime.proto file which produced a Java file which contains the classes required to read and write a file which contains a GTFS real-time data feed:
 
     C:\Pittman\RTD\Java\ListBusInfo>..\protoc\protoc --java_out=. gtfs-realtime.proto
 
@@ -150,7 +150,7 @@ I downloaded the gtfs-realtime.proto file from the [GTFS Realtime Overview](http
 
     C:\Pittman\RTD\Java\ListBusInfo>
 
-I wrote a ListBusInfo.java file which can be downloaded from the [Code tab](https://github.com/OneSkyWalker/protobuf-java-examples).  Since this GitHub, a file can not be downloaded by right-clicking on it and clicking _Save Link As..._.  Instead, one must click on the file to view it, click the _Raw_ button, and then use the browser _Save Page_ function to save the file.  Sigh.
+I wrote a ListBusInfo.java file which can be downloaded from the [_Code_ tab](https://github.com/OneSkyWalker/protobuf-java-examples).  Since this GitHub, a file can not be downloaded by right-clicking on it and clicking _Save Link As..._.  Instead, one must click on the file to view it, click the _Raw_ button, and then use the browser _Save Page_ function to save the file.  Sigh.
 
 I compiled the ListBusInfo.java file (along with GtfsRealtime.java):
 
